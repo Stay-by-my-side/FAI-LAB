@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FAI LAB · 品牌涨落实验室｜把命名变成可推演的涨落实验</title>
+  <meta name="description" content="FAI LAB 用 Ψ、C、M⁻¹、S、E(t) 五因子推演品牌命名：诊断现有企业、推演创业命名、生成推演过程与结论 PDF。基于《关键推演》7 轮推演构建。">
+  <meta name="theme-color" content="#05070d">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2306080e'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%236ff2d5' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='32' r='31' fill='none' stroke='%236ff2d5' stroke-opacity='.35' stroke-width='1.5'/%3E%3Ccircle cx='50' cy='18' r='5' fill='%239b8cff'/%3E%3Cpath d='M32 21c6 6 7 16 0 22-7-6-6-16 0-22Z' fill='%236ff2d5' fill-opacity='.85'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="scoreGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#2dd4bf"/>
+        <stop offset="1" stop-color="#a594ff"/>
+      </linearGradient>
+      <linearGradient id="radarStroke" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#2dd4bf"/>
+        <stop offset="1" stop-color="#a594ff"/>
+      </linearGradient>
+      <linearGradient id="radarFill" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#6ff2d5" stop-opacity=".30"/>
+        <stop offset="1" stop-color="#7c5cff" stop-opacity=".12"/>
+      </linearGradient>
+    </defs>
+  </svg>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header" id="top">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="FAI LAB 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" role="img">
+            <defs>
+              <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#6ff2d5"/>
+                <stop offset="1" stop-color="#9b8cff"/>
+              </linearGradient>
+            </defs>
+            <circle cx="20" cy="20" r="12" fill="none" stroke="url(#brandGrad)" stroke-width="1.6"/>
+            <circle cx="20" cy="20" r="19" fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="1"/>
+            <circle cx="31.5" cy="9" r="3" fill="#9b8cff"/>
+            <path d="M20 12c4 4 4.5 11 0 16-4.5-5-4-12 0-16Z" fill="url(#brandGrad)" fill-opacity=".9"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name">FAI <em>LAB</em></span>
+          <span class="brand-sub">品牌涨落实验室</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="主导航">
+        <a href="#model">模型内核</a>
+        <a href="#lab">涨落工作台</a>
+        <a href="#framework">框架跃迁</a>
+        <a href="#log">推演日志</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language / 语言">
+          <button type="button" class="lang-btn is-active" data-lang="zh" aria-pressed="true">中</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a class="header-cta" href="#lab" data-open-mode="diagnose">开始推演 <span aria-hidden="true">↗</span></a>
+        <button class="menu-toggle" type="button" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="打开菜单">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <nav aria-label="移动端导航">
+        <a href="#model">模型内核 <span>01</span></a>
+        <a href="#lab">涨落工作台 <span>02</span></a>
+        <a href="#framework">框架跃迁 <span>03</span></a>
+        <a href="#log">推演日志 <span>04</span></a>
+        <a href="#lab" data-open-mode="venture">推演创业命名 <span>↗</span></a>
+      </nav>
+      <div class="mobile-lang" role="group" aria-label="Language / 语言">
+        <button type="button" class="lang-btn is-active" data-lang="zh" aria-pressed="true">中文</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-aurora" aria-hidden="true"></div>
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            FAI · 品牌涨落放大指数
+            <span class="eyebrow-sep">/</span>
+            7 轮推演 · v3.0
+          </div>
+          <h1 id="hero-title">名字是场，<br>品类是势，<br><span class="grad">叙事是时间。</span></h1>
+          <p class="hero-lead">用 Ψ、C、M⁻¹、S、E(t) 五个因子，推演一个名字被市场放大的条件。<br>输入现有企业或创业名称，得到可解释的因子数据、推演过程与结论 PDF。</p>
+          <div class="hero-cta-row">
+            <a class="btn btn-primary" href="#lab" data-open-mode="diagnose">诊断现有企业 <span aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="#lab" data-open-mode="venture">推演创业命名 <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-meta" aria-label="模型概况">
+            <span><b>5</b><em>个因子</em></span>
+            <span><b>7</b><em>轮推演</em></span>
+            <span><b>22</b><em>个行业</em></span>
+            <span><b>1</b><em>套嵌套双回路</em></span>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="orbital orbital-a"></div>
+          <div class="orbital orbital-b"></div>
+          <div class="signal-card glass">
+            <div class="signal-head">
+              <span class="signal-live"><i></i> LIVE MODEL</span>
+              <span class="signal-code">fai.dynamic / demo</span>
+            </div>
+            <div class="signal-formula">
+              <span>FAI</span><em>=</em><span>Ψ</span><em>×</em><span>C</span><em>×</em><span>M⁻¹</span><em>×</em><span>S</span><em>×</em><span>E(t)</span>
+            </div>
+            <div class="signal-main">
+              <div class="signal-score-wrap">
+                <div class="signal-label">FAI(t) · 长期放大指数</div>
+                <div class="signal-score"><span id="hero-score">0.75</span><small>/ 1.00</small></div>
+                <div class="signal-company">
+                  <span class="chip tone-teal" id="hero-path">L4→L5 快速跃迁</span>
+                  <span>青禾 · 消费品牌 / 新消费</span>
+                </div>
+              </div>
+              <div class="signal-ring" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="heroRing" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#6ff2d5"/>
+                      <stop offset="1" stop-color="#9b8cff"/>
+                    </linearGradient>
+                  </defs>
+                  <circle cx="60" cy="60" r="50" class="ring-track"/>
+                  <circle cx="60" cy="60" r="50" class="ring-value" id="hero-ring-value"/>
+                </svg>
+                <span>FAI<br><small>复算</small></span>
+              </div>
+            </div>
+            <div class="signal-chart">
+              <div class="signal-chart-label"><span>时间积分</span><span id="hero-chart-label">t 0 → 30</span></div>
+              <svg id="hero-spark" viewBox="0 0 340 96" preserveAspectRatio="none"></svg>
+            </div>
+            <div class="signal-factors" id="hero-factors"></div>
+            <div class="signal-foot">
+              <span>α <b id="hero-alpha">0.67</b></span>
+              <span>β <b>0.35</b></span>
+              <span>t <b id="hero-years">5</b>y</span>
+              <span>静态 <b id="hero-static">0.45</b></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-bottom shell">
+        <span class="hero-scroll">SCROLL TO SIMULATE <i></i></span>
+        <span class="hero-source">知识内核：《关键推演》7 轮 · 《02-公司工具》总结</span>
+      </div>
+    </section>
+
+    <section class="section model" id="model" aria-labelledby="model-title">
+      <div class="shell">
+        <div class="section-head reveal">
+          <div class="section-eyebrow">01 / MODEL CORE</div>
+          <h2 id="model-title">一个刻意保留缺陷的模型。</h2>
+          <p class="section-lead">FAI 用快回路的方法，去刻画慢回路被激活的条件。它能给方向，不能给确定性；它最大的诚实，是承认自己测不到的部分。</p>
+        </div>
+
+        <div class="formula-stage glass reveal">
+          <div class="formula-stage-head">
+            <span class="mono-tag">FLUCTUATION AMPLIFICATION INDEX</span>
+            <span class="chip tone-teal">v3.0 · nested double loop</span>
+          </div>
+          <div class="formula-line" aria-label="FAI 等于 Psi 乘 C 乘 M 的负一次方 乘 S 乘 E(t)">
+            <span class="formula-fai">FAI</span>
+            <span class="formula-eq">=</span>
+            <span class="formula-token tone-teal"><b>Ψ</b><small>势能</small></span>
+            <span class="formula-op">×</span>
+            <span class="formula-token tone-violet"><b>C</b><small>共振</small></span>
+            <span class="formula-op">×</span>
+            <span class="formula-token tone-blue"><b>M⁻¹</b><small>摩擦</small></span>
+            <span class="formula-op">×</span>
+            <span class="formula-token tone-pink"><b>S</b><small>破缺</small></span>
+            <span class="formula-op">×</span>
+            <span class="formula-token tone-amber"><b>E(t)</b><small>叙事</small></span>
+          </div>
+          <div class="formula-caption">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            任一因子趋近于 0，整体效果趋近于 0。乘积关系，不是加和关系。
+          </div>
+          <div class="formula-version-row">
+            <span><b>v1</b> 五因子静态乘积</span>
+            <i aria-hidden="true">→</i>
+            <span><b>v2</b> 加 B_edge、与 S 合并、补时间积分</span>
+            <i aria-hidden="true">→</i>
+            <span><b>v3</b> 品类重构：Ψ_eff = Ψ_industry × R</span>
+          </div>
+        </div>
+
+        <div class="r-band glass reveal">
+          <div class="r-symbol" aria-hidden="true">R</div>
+          <div class="r-copy">
+            <span class="mono-tag">THE REFRAMING FACTOR</span>
+            <h3>Ψ_eff = Ψ_industry × R</h3>
+            <p>势能的变化不来自命名策略，而来自品类重构。单纯改名只有 <b>R ≈ 1.1</b>；真正的品类重构可以显著抬高势能。</p>
+          </div>
+          <div class="r-examples">
+            <span class="r-pill"><em>品类重构</em><b>R 1.2–4.0</b></span>
+            <span class="r-pill"><em>单纯改名</em><b>R ≈ 1.1</b></span>
+          </div>
+        </div>
+
+        <div class="factor-grid">
+          <article class="factor-card glass reveal factor-psi">
+            <div class="factor-card-top"><span class="factor-symbol">Ψ</span><span class="level-badge">L7</span></div>
+            <h3>场势能差</h3>
+            <p>行业远离平衡态的程度。1 = 范式转换窗口，0 = 完全饱和。</p>
+            <div class="factor-card-foot"><span>0 — 1</span><span>权重最高 · 最难改变</span></div>
+          </article>
+          <article class="factor-card glass reveal factor-c">
+            <div class="factor-card-top"><span class="factor-symbol">C</span><span class="level-badge">L4–L5</span></div>
+            <h3>符号共振系数</h3>
+            <p>名字与集体认知母体的耦合强度。</p>
+            <div class="factor-card-foot"><span>0 — 1</span><span>寄生已有的文化母体</span></div>
+          </article>
+          <article class="factor-card glass reveal factor-m">
+            <div class="factor-card-top"><span class="factor-symbol">M⁻¹</span><span class="level-badge">L4–L5</span></div>
+            <h3>低摩擦系数</h3>
+            <p>每轮传播衰减的倒数。</p>
+            <div class="factor-card-foot"><span>(0, 1]</span><span>念得顺 · 记得住 · 搜得到</span></div>
+          </article>
+          <article class="factor-card glass reveal factor-s">
+            <div class="factor-card-top"><span class="factor-symbol">S</span><span class="level-badge">L4–L5</span></div>
+            <h3>破缺 × 桥接</h3>
+            <p>打破行业命名范式的程度；B_edge 已按原文并入 S。</p>
+            <div class="factor-card-foot"><span>0 — 1</span><span>跳出去，但踩在母体上</span></div>
+          </article>
+          <article class="factor-card glass reveal factor-e">
+            <div class="factor-card-top"><span class="factor-symbol">E(t)</span><span class="level-badge">L6</span></div>
+            <h3>叙事一致性</h3>
+            <p>企业后续行为对名字意义的持续喂养强度。</p>
+            <div class="factor-card-foot"><span>0 — 1</span><span>需要时间，需要具身代价</span></div>
+          </article>
+        </div>
+
+        <div class="limits-grid reveal">
+          <article class="limit-card glass">
+            <span class="limit-num">01</span>
+            <h3>因子不独立</h3>
+            <p>Ψ 与 S 有强正相关。它们不是五个独立旋钮，而是一组互相牵动的条件。</p>
+          </article>
+          <article class="limit-card glass">
+            <span class="limit-num">02</span>
+            <h3>E 随时间漂移</h3>
+            <p>叙事不是常数。它需要被持续输入，也会在企业行为不一致时衰减。</p>
+          </article>
+          <article class="limit-card glass">
+            <span class="limit-num">03</span>
+            <h3>遗漏节点位置</h3>
+            <p>同样的涨落，从不同渠道注入系统，被放大的概率不同。B_edge 与 S 高度冗余，只能合并处理。</p>
+            <a class="limit-link" href="#lab" data-open-mode="sandbox">传播体制与时间尺度 → 历史沙盒</a>
+          </article>
+          <blockquote class="model-quote glass">
+            <span class="quote-mark" aria-hidden="true">“</span>
+            <p>残差就是真正的 L7。</p>
+            <cite>— 《关键推演》第 3 轮</cite>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section class="section lab" id="lab" aria-labelledby="lab-title">
+      <div class="shell">
+        <div class="section-head split reveal">
+          <div>
+            <div class="section-eyebrow">02 / WORKBENCH</div>
+            <h2 id="lab-title">涨落工作台</h2>
+            <p class="section-lead">两种推演，外加一个传播体制沙盒：名字结构不变，切换传播体制，观察摩擦与时间如何改变分数。主模型默认口径不变。</p>
+          </div>
+          <div class="pipeline" aria-label="推演流程">
+            <span>输入</span><i>→</i><span>五因子</span><i>→</i><span>过程</span><i>→</i><span>PDF</span>
+          </div>
+        </div>
+
+        <div class="scope-note reveal">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>当前主模型口径：社交 / 推荐传播（τ=1.00, ρ=1.00） · 跨时代不可直接比较</span>
+          <a href="#lab" data-open-mode="sandbox">打开历史沙盒 →</a>
+        </div>
+
+        <div class="tab-bar reveal" role="tablist" aria-label="推演模式">
+          <button class="tab is-active" type="button" role="tab" id="tab-diagnose" aria-controls="panel-diagnose" aria-selected="true" data-mode="diagnose">
+            <span class="tab-num">01</span>
+            <span class="tab-copy"><b>企业诊断</b><small>输入现有公司名</small></span>
+            <span class="tab-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="tab" type="button" role="tab" id="tab-venture" aria-controls="panel-venture" aria-selected="false" data-mode="venture" tabindex="-1">
+            <span class="tab-num">02</span>
+            <span class="tab-copy"><b>创业命名</b><small>输入创业名称 + 行业</small></span>
+            <span class="tab-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="tab" type="button" role="tab" id="tab-sandbox" aria-controls="panel-sandbox" aria-selected="false" data-mode="sandbox" tabindex="-1">
+            <span class="tab-num">03</span>
+            <span class="tab-copy"><b>历史沙盒</b><small>传播体制敏感性</small></span>
+            <span class="tab-arrow" aria-hidden="true">↗</span>
+          </button>
+        </div>
+
+        <div class="lab-panel" id="panel-diagnose" role="tabpanel" aria-labelledby="tab-diagnose">
+          <div class="lab-grid">
+            <form class="input-card glass" id="diag-form" novalidate>
+              <div class="input-card-head">
+                <span class="mono-tag">01 / DIAGNOSE</span>
+                <span class="chip tone-teal">现有企业</span>
+              </div>
+              <h3 class="input-title">输入一个已经进入市场的名字。</h3>
+              <p class="input-desc">我们推演它已经进入的场，而不是替它重选一次名字。</p>
+
+              <label class="field" for="diag-name">
+                <span class="field-label">公司名称 <em>必填</em></span>
+                <input id="diag-name" name="diag-name" type="text" autocomplete="off" maxlength="48" value="青禾" placeholder="例如：青禾 / 星禾 / 远山">
+              </label>
+
+
+              <label class="field" for="diag-industry">
+                <span class="field-label">所属行业 <em>用于估计场势能 Ψ</em></span>
+                <select id="diag-industry" name="diag-industry">
+                  <option value="auto">自动判断</option>
+                </select>
+              </label>
+              <div class="field-hint" id="diag-industry-hint">正在识别行业…</div>
+
+              <details class="calibration" id="diag-calibration">
+                <summary>
+                  <span><b>高级校准</b><em>因子与时间</em></span>
+                  <span class="cal-summary-note" id="diag-cal-state">运行后可拖动校准</span>
+                </summary>
+                <div class="cal-body">
+                  <p class="cal-note">自动值为启发式估算。运行后可手动拖动；重新运行会重置为自动值。</p>
+                  <fieldset class="cal-fieldset" id="diag-cal-fieldset">
+                    <div id="diag-cal-sliders"></div>
+                  </fieldset>
+                </div>
+              </details>
+
+              <button class="btn btn-primary btn-run" id="diag-run" type="submit">
+                运行因子推演
+                <span class="btn-spark" aria-hidden="true">↗</span>
+              </button>
+              <p class="form-hint" id="diag-hint" aria-live="polite">推演基于上次输入。</p>
+              <p class="form-foot">因子为启发式估算 · 用于方向判断，不作精准预测</p>
+            </form>
+
+            <div class="result-card glass" id="diag-result">
+              <div class="result-empty">
+                <span class="empty-orbit" aria-hidden="true"></span>
+                <h3>等待一个名字</h3>
+                <p>输入公司名并点击「运行因子推演」，五因子读取、推演过程与结论会在这里展开。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lab-panel" id="panel-venture" role="tabpanel" aria-labelledby="tab-venture" hidden>
+          <div class="lab-grid">
+            <form class="input-card glass" id="venture-form" novalidate>
+              <div class="input-card-head">
+                <span class="mono-tag">02 / VENTURE</span>
+                <span class="chip tone-violet">创业命名</span>
+              </div>
+              <h3 class="input-title">输入你想创业的名字，和你要进入的行业。</h3>
+              <p class="input-desc">先看势能，再看名字。原文说：真正瓶颈从来不是名字，而是场景选择。</p>
+
+              <label class="field" for="venture-name">
+                <span class="field-label">想创业的公司名称 <em>必填</em></span>
+                <input id="venture-name" name="venture-name" type="text" autocomplete="off" maxlength="48" value="青禾" placeholder="例如：青禾 / 禾木 / 星禾">
+              </label>
+
+
+              <label class="field" for="venture-industry">
+                <span class="field-label">行业 / 赛道 <em>必填</em></span>
+                <input id="venture-industry" name="venture-industry" type="text" autocomplete="off" list="industry-options" maxlength="40" value="消费品牌 / 新消费" placeholder="例如：AI 应用 / 教育 / 消费品牌">
+                <datalist id="industry-options"></datalist>
+              </label>
+              <div class="field-hint" id="venture-industry-hint">Ψ 先验 0.50 · 成长赛道</div>
+
+              <label class="field" for="venture-position">
+                <span class="field-label">一句话定位 <em>选填 · 会改变建议</em></span>
+                <input id="venture-position" name="venture-position" type="text" autocomplete="off" maxlength="80" value="面向都市家庭的日常茶饮品牌" placeholder="例如：面向都市家庭的日常茶饮品牌">
+              </label>
+
+              <details class="calibration" id="venture-calibration">
+                <summary>
+                  <span><b>高级校准</b><em>因子与验证周期</em></span>
+                  <span class="cal-summary-note" id="venture-cal-state">运行后可拖动校准</span>
+                </summary>
+                <div class="cal-body">
+                  <p class="cal-note">自动值为启发式估算。E₀ 是承诺度假设，请用你的真实投入意愿校准。</p>
+                  <fieldset class="cal-fieldset" id="venture-cal-fieldset">
+                    <div id="venture-cal-sliders"></div>
+                  </fieldset>
+                </div>
+              </details>
+
+              <button class="btn btn-primary btn-run" id="venture-run" type="submit">
+                生成命名策略
+                <span class="btn-spark" aria-hidden="true">↗</span>
+              </button>
+              <p class="form-hint" id="venture-hint" aria-live="polite">推演基于上次输入。</p>
+              <p class="form-foot">策略为方向性建议 · 最终判断请结合真实场景与直觉</p>
+            </form>
+
+            <div class="result-card glass" id="venture-result">
+              <div class="result-empty">
+                <span class="empty-orbit" aria-hidden="true"></span>
+                <h3>等待一个新名字</h3>
+                <p>输入想创业的公司名与行业，得到势能判断、重构候选与反推流程。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lab-panel" id="panel-sandbox" role="tabpanel" aria-labelledby="tab-sandbox" hidden>
+          <div class="lab-grid" id="sandbox-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section framework" id="framework" aria-labelledby="framework-title">
+      <div class="shell">
+        <div class="section-head reveal">
+          <div class="section-eyebrow">03 / NESTED DOUBLE LOOP</div>
+          <h2 id="framework-title">真正的跃迁，发生在框架层。</h2>
+          <p class="section-lead">慢回路的激活，不可能被快回路内部的方法触发。任何足够强的形式系统，都注定无法在自己的框架内回答：我是否完备。</p>
+        </div>
+
+        <div class="framework-grid">
+          <div class="level-stack reveal" aria-label="L4 到 L7 的层级">
+            <article class="level-card level-l7">
+              <div class="level-head"><span class="level-code">L7</span><h3>不可逆决策</h3></div>
+              <p>名字选择、品类方向、分岔点。一旦公开传播就留下棘轮，无法撤销。</p>
+            </article>
+            <article class="level-card level-l6">
+              <div class="level-head"><span class="level-code">L6</span><h3>持续输入</h3></div>
+              <p>叙事一致性 E(t)：创始人 IP、产品一致性、复购、公开背书。</p>
+            </article>
+            <article class="level-card level-l5">
+              <div class="level-head"><span class="level-code">L5</span><h3>框架跃迁</h3></div>
+              <p>重新定义品类、赛道与场景。Ψ 的变化来自这里，而不是名字本身。</p>
+            </article>
+            <article class="level-card level-l4">
+              <div class="level-head"><span class="level-code">L4</span><h3>快回路优化</h3></div>
+              <p>在既有框架内改名字、改规则、调参数。容易做，也容易被天花板锁死。</p>
+            </article>
+            <div class="level-axis" aria-hidden="true"><span>慢回路</span><i></i><span>快回路</span></div>
+          </div>
+
+          <div class="framework-copy reveal">
+            <div class="framework-quote glass">
+              <span class="quote-mark" aria-hidden="true">“</span>
+              <p>品类重构（L4→L5）的价值，远大于在原有框架内部调参优化。</p>
+              <cite>— 模型口径</cite>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section log" id="log" aria-labelledby="log-title">
+      <div class="shell">
+        <div class="log-grid">
+          <div class="log-intro reveal">
+            <div class="section-eyebrow">04 / LIVE TRACE</div>
+            <h2 id="log-title">推演日志。</h2>
+            <p class="section-lead" id="log-lead">当前对象会随企业诊断同步，以推演日志展开五因子、时间积分与路径判定。</p>
+            <div class="log-quote glass">
+              <span class="mono-tag">THE UNIFIED FRAME</span>
+              <p>名字选择 = L7 决策<br>FAI 模型 = 用快回路方法建模慢回路条件<br>模型的每个硬伤 = 证明慢回路的不可完全建模性<br>品类重构 &gt; 命名优化</p>
+            </div>
+            <p class="log-final">当前对象日志会随企业诊断同步；模型源日志保留在第二个标签页。</p>
+          </div>
+          <div class="log-stage reveal">
+            <div class="log-switch" role="tablist" aria-label="推演日志类型">
+              <button class="log-tab is-active" type="button" role="tab" id="log-tab-current" aria-selected="true" aria-controls="log-panel-current">当前对象日志 <span>12</span></button>
+              <button class="log-tab" type="button" role="tab" id="log-tab-source" aria-selected="false" aria-controls="log-panel-source" tabindex="-1">模型源日志 <span>7</span></button>
+            </div>
+            <div class="log-panel" id="log-panel-current" role="tabpanel" aria-labelledby="log-tab-current">
+              <div class="round-log" id="current-log" aria-label="当前对象推演日志"></div>
+            </div>
+            <div class="log-panel" id="log-panel-source" role="tabpanel" aria-labelledby="log-tab-source" hidden>
+              <div class="round-log" id="round-log" aria-label="7 轮模型源日志"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section" aria-labelledby="cta-title">
+      <div class="shell">
+        <div class="cta-panel glass reveal">
+          <div class="cta-orbit" aria-hidden="true"></div>
+          <div class="cta-copy">
+            <div class="section-eyebrow">READY TO PUSH THE FLUCTUATION?</div>
+            <h2 id="cta-title">让下一次命名，<br>先被推演一次。</h2>
+            <p>诊断一个已经发生的结果，或预演一个尚未发生的名字。模型负责排除，直觉负责拍板。</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="#lab" data-open-mode="diagnose">诊断现有企业 <span aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="#lab" data-open-mode="venture">推演创业命名 <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name">FAI <em>LAB</em></span>
+        <p>品牌涨落实验室 · 把命名变成可推演的涨落实验。</p>
+      </div>
+      <div class="footer-links">
+        <a href="#model">模型内核</a>
+        <a href="#lab">涨落工作台</a>
+        <a href="#framework">框架跃迁</a>
+        <a href="#log">推演日志</a>
+      </div>
+      <div class="footer-meta">
+        <span>知识内核：《关键推演》7 轮 · 《02-公司工具》总结</span>
+        <span>© 2026 FAI LAB · 本工具输出为方向性判断，不构成投资或经营建议。</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="pdf-report" aria-hidden="true"></div>
+
+  <div class="overlay" id="pdf-overlay" hidden>
+    <div class="overlay-card glass" role="status" aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <h3 id="overlay-title">正在排版报告</h3>
+      <p id="overlay-text">把五因子、推演过程与结论排成 A4 PDF…</p>
+      <div class="overlay-progress"><span></span></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript">这个页面的推演工具需要 JavaScript 才能运行。请启用 JavaScript 后刷新页面。</div>
+  </noscript>
+
+  <script defer src="assets/vendor/jspdf.umd.min.js"></script>
+  <script defer src="assets/vendor/html2canvas.min.js"></script>
+  <script defer src="assets/data.js?v=20261216b"></script>
+  <script defer src="assets/regime.js?v=20261216b"></script>
+  <script defer src="assets/engine.js?v=20261216b"></script>
+  <script defer src="assets/en-data.js?v=20261216b"></script>
+  <script defer src="assets/i18n.js?v=20261216b"></script>
+  <script defer src="assets/app.js?v=20261216b"></script>
+</body>
+</html>
